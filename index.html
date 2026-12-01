@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MMRec &ndash; Multimodal Recommendation</title>
+    <title>MMRec &ndash; Multimodal Recommendation Research Portfolio</title>
     <meta name="description" content="MMRec: surveys, tutorials, challenges, and papers on multimodal pretraining, adaptation, and generation for recommender systems.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,12 @@
             --teal: #0d9488;
             --teal-light: #ccfbf1;
             --teal-50: #f0fdfa;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --rose-50: #fff1f2;
+            --slate: #475569;
+            --slate-light: #e2e8f0;
+            --slate-50: #f1f5f9;
             --radius: 16px;
             --shadow-xs: 0 1px 2px rgba(15,23,42,0.05);
             --shadow-sm: 0 1px 3px rgba(15,23,42,0.05), 0 6px 16px -8px rgba(15,23,42,0.10);
@@ -195,6 +201,8 @@
         .paper.www { --tint: rgba(124,58,237,0.06); }
         .paper.cikm { --tint: rgba(13,148,136,0.06); }
         .paper.nips, .paper.emnlp { --tint: rgba(234,88,12,0.06); }
+        .paper.mm { --tint: rgba(225,29,72,0.06); }
+        .paper.aaai { --tint: rgba(71,85,105,0.06); }
         .paper:hover {
             transform: translateY(-4px);
             box-shadow: var(--shadow-lg);
@@ -211,6 +219,8 @@
         .paper.www::before { background: linear-gradient(to bottom, var(--purple), #a78bfa); }
         .paper.cikm::before { background: linear-gradient(to bottom, var(--teal), #2dd4bf); }
         .paper.nips::before, .paper.emnlp::before { background: linear-gradient(to bottom, var(--orange), #fb923c); }
+        .paper.mm::before { background: linear-gradient(to bottom, var(--rose), #fb7185); }
+        .paper.aaai::before { background: linear-gradient(to bottom, #475569, #94a3b8); }
         .paper .tag { margin-bottom: 9px; }
         .paper .paper-title {
             font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--ink); margin-bottom: 6px;
@@ -223,9 +233,12 @@
         .paper:hover .arrow-hint { color: var(--blue); transform: translate(2px, -2px); }
         .paper .meta { position: relative; z-index: 0; font-size: 13px; color: var(--muted); line-height: 1.55; padding-right: 22px; }
         .paper .meta b { font-weight: 650; color: #334155; }
+        .card .meta b { font-weight: 650; color: #334155; }
         .paper .meta sup { font-size: 10px; }
         .tag.cikm { color: var(--teal); background: var(--teal-50); border: 1px solid var(--teal-light); }
         .tag.neurips, .tag.emnlp { color: var(--orange); background: var(--orange-50); border: 1px solid var(--orange-light); }
+        .tag.mm { color: var(--rose); background: var(--rose-50); border: 1px solid var(--rose-light); }
+        .tag.aaai { color: var(--slate); background: var(--slate-50); border: 1px solid var(--slate-light); }
 
         .tag {
             position: relative; z-index: 0;
@@ -343,6 +356,8 @@
                 --purple-50: #1c1538; --purple-light: rgba(139,92,246,0.35);
                 --orange-50: #2a1a0f; --orange-light: rgba(249,115,22,0.35);
                 --teal-50: #0d2622;   --teal-light: rgba(45,212,191,0.30);
+                --rose-50: #27101a;   --rose-light: rgba(244,63,94,0.35);
+                --slate-50: #18233a;  --slate-light: rgba(148,163,184,0.30);
             }
             body {
                 background-image:
@@ -357,7 +372,7 @@
             .sec-head .sec-count { background: var(--card); border-color: var(--line); color: var(--muted); }
             .card:hover, .paper:hover { border-color: #2c3a5e; }
             .card .btn { background: #0f1830; color: #b9c6e0; border-color: #22304f; }
-            .paper .meta b { color: #c7d2e8; }
+            .paper .meta b, .card .meta b { color: #c7d2e8; }
             footer { background: rgba(11,17,32,0.72); border-top-color: rgba(255,255,255,0.06); color: #7c8ba8; }
             footer a { color: var(--muted); }
             ::selection { background: #1e3a8a; color: #e6ecf7; }
@@ -397,7 +412,7 @@
             <a class="card-link" href="http://mmrec.github.io/survey"></a>
             <span class="tag kdd">KDD 2024</span>
             <h3>Multimodal Pretraining, Adaptation, and Generation for Recommendation: A Survey</h3>
-            <div class="meta">Qijiong Liu, Jieming Zhu<sup>&#9993;</sup>, Yanting Yang, Quanyu Dai, Zhaocheng Du, Xiao-Ming Wu, Zhou Zhao, Rui Zhang, Zhenhua Dong</div>
+            <div class="meta">Qijiong Liu, <b>Jieming Zhu</b><sup>&#9993;</sup>, Yanting Yang, Quanyu Dai, Zhaocheng Du, Xiao-Ming Wu, Zhou Zhao, Rui Zhang, Zhenhua Dong</div>
             <div class="card-actions">
                 <a class="btn" href="https://arxiv.org/pdf/2404.00621">PDF</a>
                 <a class="btn" href="http://mmrec.github.io/survey">Project</a>
@@ -415,7 +430,7 @@
                 <span class="tag kdd">KDD 2024</span>
                 <h3>Multimodal Pretraining, Adaptation, and Generation for Recommendation</h3>
                 <div class="meta">Aug 25, 2024 &middot; Barcelona, Spain</div>
-                <div class="meta">Jieming Zhu, Qijiong Liu, Xiao-Ming Wu, Rui Zhang</div>
+                <div class="meta"><b>Jieming Zhu</b>, Qijiong Liu, Xiao-Ming Wu, Rui Zhang</div>
                 <div class="card-actions">
                     <a class="btn" href="https://arxiv.org/pdf/2404.00621">Paper</a>
                 </div>
@@ -426,7 +441,7 @@
                 <span class="tag www24">WebConf 2024</span>
                 <h3>Multimodal Pretraining and Generation for Recommendation</h3>
                 <div class="meta">May 13, 2024 &middot; Singapore</div>
-                <div class="meta">Jieming Zhu, Zhenhua Dong, Chuhan Wu, Rui Zhang</div>
+                <div class="meta"><b>Jieming Zhu</b>, Zhenhua Dong, Chuhan Wu, Rui Zhang</div>
                 <div class="card-actions">
                     <a class="btn" href="https://arxiv.org/abs/2405.06927">Abstract</a>
                     <a class="btn" href="https://www.youtube.com/watch?v=Pw1eW0rMzSU">Video</a>
@@ -454,13 +469,13 @@
 
     <!-- Papers -->
     <section id="papers">
-        <div class="sec-head"><span class="sec-icon papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v16M15 4v16M9 9h6M9 13h4"/></svg></span><h2>Papers</h2><span class="sec-line"></span><span class="sec-count">08</span></div>
+        <div class="sec-head"><span class="sec-icon papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 4v16M15 4v16M9 9h6M9 13h4"/></svg></span><h2>Papers</h2><span class="sec-line"></span><span class="sec-count">10</span></div>
 
         <div class="paper kdd">
             <a class="card-link" href="https://dl.acm.org/doi/10.1145/3711896.3737262"></a>
             <span class="tag kdd">KDD 2025</span>
             <div class="paper-title">ROMA: Recommendation-Oriented Language Model Adaptation Using Multi-Modal Multi-Domain Item Sequences</div>
-            <div class="meta">Xingyu Lu, Jinpeng Wang, Jieming Zhu<sup>&#9993;</sup>, Zhicheng Zhang, Deqing Zou, Hai-Tao Zheng<sup>&#9993;</sup>, Shu-Tao Xia, Rui Zhang</div>
+            <div class="meta">Xingyu Lu, Jinpeng Wang, <b>Jieming Zhu</b><sup>&#9993;</sup>, Zhicheng Zhang, Deqing Zou, Hai-Tao Zheng<sup>&#9993;</sup>, Shu-Tao Xia, Rui Zhang</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -468,7 +483,7 @@
             <a class="card-link" href="https://dl.acm.org/doi/10.1145/3627673.3680098"></a>
             <span class="tag cikm">CIKM 2024</span>
             <div class="paper-title">UniEmbedding: Learning Universal Multi-Modal Multi-Domain Item Embeddings via User-View Contrastive Learning</div>
-            <div class="meta">Boqi Dai, Zhaocheng Du, Jieming Zhu<sup>&#9993;</sup>, Jintao Xu, Deqing Zou, Quanyu Dai, Zhenhua Dong, Hai-Tao Zheng<sup>&#9993;</sup>, Rui Zhang</div>
+            <div class="meta">Boqi Dai, Zhaocheng Du, <b>Jieming Zhu</b><sup>&#9993;</sup>, Jintao Xu, Deqing Zou, Quanyu Dai, Zhenhua Dong, Hai-Tao Zheng<sup>&#9993;</sup>, Rui Zhang</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -476,7 +491,7 @@
             <a class="card-link" href="https://dl.acm.org/doi/10.1145/3627673.3680048"></a>
             <span class="tag cikm">CIKM 2024</span>
             <div class="paper-title">EASE: Learning Lightweight Semantic Feature Adapters from Large Language Models for CTR Prediction</div>
-            <div class="meta">Zexuan Qiu<sup>#1</sup>, Jieming Zhu<sup>#1</sup>, Yankai Chen, Guohao Cai, Weiwen Liu, Zhenhua Dong, Irwin King</div>
+            <div class="meta">Zexuan Qiu<sup>#1</sup>, <b>Jieming Zhu</b><sup>#1</sup>, Yankai Chen, Guohao Cai, Weiwen Liu, Zhenhua Dong, Irwin King</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -484,7 +499,7 @@
             <a class="card-link" href="https://arxiv.org/abs/2404.00621"></a>
             <span class="tag kdd">KDD 2024</span>
             <div class="paper-title">Multimodal Pretraining, Adaptation, and Generation for Recommendation: A Survey</div>
-            <div class="meta">Qijiong Liu, Jieming Zhu<sup>&#9993;</sup>, Yanting Yang, Quanyu Dai, Zhaocheng Du, Xiao-Ming Wu, Zhou Zhao, Rui Zhang, Zhenhua Dong</div>
+            <div class="meta">Qijiong Liu, <b>Jieming Zhu</b><sup>&#9993;</sup>, Yanting Yang, Quanyu Dai, Zhaocheng Du, Xiao-Ming Wu, Zhou Zhao, Rui Zhang, Zhenhua Dong</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -492,15 +507,23 @@
             <a class="card-link" href="https://arxiv.org/abs/2405.06927"></a>
             <span class="tag www24">WebConf 2024</span>
             <div class="paper-title">Multimodal Pretraining and Generation for Recommendation: A Tutorial</div>
-            <div class="meta">Jieming Zhu, Chuhan Wu, Rui Zhang, Zhenhua Dong</div>
+            <div class="meta"><b>Jieming Zhu</b>, Chuhan Wu, Rui Zhang, Zhenhua Dong</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
-        <div class="paper www">
-            <a class="card-link" href="https://arxiv.org/abs/2404.08677"></a>
-            <span class="tag www24">WebConf 2024</span>
-            <div class="paper-title">PMG: Personalized Multimodal Generation with Large Language Models</div>
-            <div class="meta">Xiaoteng Shen, Rui Zhang, Xiaoyan Zhao, Jieming Zhu, Xi Xiao</div>
+        <div class="paper mm">
+            <a class="card-link" href="https://arxiv.org/pdf/2109.12651.pdf"></a>
+            <span class="tag mm">MM 2021</span>
+            <div class="paper-title">Why Do We Click: Visual Impression-aware News Recommendation</div>
+            <div class="meta">Jiahao Xun, Shengyu Zhang, Zhou Zhao, <b>Jieming Zhu</b>, Qi Zhang, Jingjie Li, Xiuqiang He, Xiaofei He, Tat-Seng Chua, Fei Wu</div>
+            <span class="arrow-hint">&#8599;</span>
+        </div>
+
+        <div class="paper aaai">
+            <a class="card-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/17969/17774"></a>
+            <span class="tag aaai">AAAI 2021</span>
+            <div class="paper-title">Modeling High-order Interactions across Multi-interests for Micro-video Reommendation</div>
+            <div class="meta">Dong Yao, Shengyu Zhang, Zhou Zhao, Wenyan Fan, <b>Jieming Zhu</b>, Xiuqiang He, Fei Wu</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -508,7 +531,7 @@
             <a class="card-link" href="https://openreview.net/forum?id=6MUgQXkxIC"></a>
             <span class="tag neurips">NeurIPS 2025</span>
             <div class="paper-title">Personalized Visual Content Generation in Conversational Systems</div>
-            <div class="meta">Xianquan Wang, Zhaocheng Du, Huibo Xu, Shukang Yin, Yupeng Han, Jieming Zhu, Kai Zhang, Qi Liu</div>
+            <div class="meta">Xianquan Wang, Zhaocheng Du, Huibo Xu, Shukang Yin, Yupeng Han, <b>Jieming Zhu</b>, Kai Zhang, Qi Liu</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
@@ -516,7 +539,15 @@
             <a class="card-link" href="https://aclanthology.org/2025.emnlp-main.617"></a>
             <span class="tag emnlp">EMNLP 2025</span>
             <div class="paper-title">ICG: Improving Cover Image Generation via MLLM-based Prompting and Personalized Preference Alignment</div>
-            <div class="meta">Zhipeng Bian, Jieming Zhu<sup>&#9993;</sup>, Qijiong Liu, Wang Lin, Guohao Cai, Zhaocheng Du, Jiacheng Sun, Zhou Zhao, Zhenhua Dong</div>
+            <div class="meta">Zhipeng Bian, <b>Jieming Zhu</b><sup>&#9993;</sup>, Qijiong Liu, Wang Lin, Guohao Cai, Zhaocheng Du, Jiacheng Sun, Zhou Zhao, Zhenhua Dong</div>
+            <span class="arrow-hint">&#8599;</span>
+        </div>
+
+        <div class="paper www">
+            <a class="card-link" href="https://arxiv.org/abs/2404.08677"></a>
+            <span class="tag www24">WebConf 2024</span>
+            <div class="paper-title">PMG: Personalized Multimodal Generation with Large Language Models</div>
+            <div class="meta">Xiaoteng Shen, Rui Zhang, Xiaoyan Zhao, <b>Jieming Zhu</b>, Xi Xiao</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
     </section>
