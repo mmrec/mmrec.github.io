@@ -255,6 +255,7 @@
         .paper.nips, .paper.emnlp { --tint: rgba(234,88,12,0.06); }
         .paper.mm { --tint: rgba(225,29,72,0.06); }
         .paper.aaai { --tint: rgba(71,85,105,0.06); }
+        .paper.acl { --tint: rgba(13,148,136,0.06); }
         .paper:hover {
             transform: translateY(-4px);
             box-shadow: var(--shadow-lg);
@@ -273,6 +274,7 @@
         .paper.nips::before, .paper.emnlp::before { background: linear-gradient(to bottom, var(--orange), #fb923c); }
         .paper.mm::before { background: linear-gradient(to bottom, var(--rose), #fb7185); }
         .paper.aaai::before { background: linear-gradient(to bottom, #475569, #94a3b8); }
+        .paper.acl::before { background: linear-gradient(to bottom, var(--teal), #2dd4bf); }
         .paper .tag { margin-bottom: 9px; }
         .paper .paper-title {
             font-size: 15.5px; font-weight: 700; line-height: 1.5; color: var(--ink); margin-bottom: 6px;
@@ -291,6 +293,7 @@
         .tag.neurips, .tag.emnlp { color: var(--orange); background: var(--orange-50); border: 1px solid var(--orange-light); }
         .tag.mm { color: var(--rose); background: var(--rose-50); border: 1px solid var(--rose-light); }
         .tag.aaai { color: var(--slate); background: var(--slate-50); border: 1px solid var(--slate-light); }
+        .tag.acl { color: var(--teal); background: var(--teal-50); border: 1px solid var(--teal-light); }
 
         .tag {
             position: relative; z-index: 0;
@@ -591,19 +594,19 @@
             <span class="arrow-hint">&#8599;</span>
         </div>
 
+        <div class="paper acl">
+            <a class="card-link" href="https://aclanthology.org/2022.findings-acl.29.pdf"></a>
+            <span class="tag acl">ACL 2022</span>
+            <div class="paper-title">MINER: Multi-Interest Matching Network for News Recommendation</div>
+            <div class="meta">Jian Li, <b>Jieming Zhu</b>, Qiwei Bi, Guohao Cai, Lifeng Shang, Zhenhua Dong, Xin Jiang, Qun Liu</div>
+            <span class="arrow-hint">&#8599;</span>
+        </div>
+
         <div class="paper mm">
             <a class="card-link" href="https://arxiv.org/pdf/2109.12651.pdf"></a>
             <span class="tag mm">MM 2021</span>
             <div class="paper-title">Why Do We Click: Visual Impression-aware News Recommendation</div>
             <div class="meta">Jiahao Xun, Shengyu Zhang, Zhou Zhao, <b>Jieming Zhu</b>, Qi Zhang, Jingjie Li, Xiuqiang He, Xiaofei He, Tat-Seng Chua, Fei Wu</div>
-            <span class="arrow-hint">&#8599;</span>
-        </div>
-
-        <div class="paper aaai">
-            <a class="card-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/17969/17774"></a>
-            <span class="tag aaai">AAAI 2021</span>
-            <div class="paper-title">Modeling High-order Interactions across Multi-interests for Micro-video Reommendation</div>
-            <div class="meta">Dong Yao, Shengyu Zhang, Zhou Zhao, Wenyan Fan, <b>Jieming Zhu</b>, Xiuqiang He, Fei Wu</div>
             <span class="arrow-hint">&#8599;</span>
         </div>
 
