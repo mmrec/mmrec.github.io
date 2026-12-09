@@ -106,7 +106,6 @@
         .navbar .goto-btn:hover,
         .navbar .nav-goto:hover .goto-btn,
         .navbar .nav-goto.open .goto-btn { color: var(--blue); background: var(--blue-50); }
-        .navbar .nav-goto:hover .goto-btn .chev,
         .navbar .nav-goto.open .goto-btn .chev { transform: rotate(180deg); opacity: 1; }
         .navbar .goto-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
@@ -120,7 +119,7 @@
             transform-origin: top center;
             transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
         }
-        .navbar .nav-goto:hover .goto-menu,
+        /* Click toggles the menu (no hover-open, so a second click always closes it) */
         .navbar .nav-goto.open .goto-menu { opacity: 1; visibility: visible; transform: translateX(-50%); }
         /* Invisible bridge so hovering across the gap doesn't close the menu */
         .goto-menu::before {
@@ -363,16 +362,15 @@
             }
             .navbar.open .nav-links { display: flex; }
             .navbar .nav-links a { padding: 11px 14px; }
-            .navbar .nav-goto { margin: 8px 0 2px; width: 100%; }
-            .navbar .goto-btn { width: 100%; justify-content: center; padding: 10px 14px; }
+            .navbar .nav-goto { margin: 8px 0 2px; width: 100%; flex-direction: column; align-items: stretch; }
+            .navbar .goto-btn { width: 100%; justify-content: flex-start; padding: 11px 14px; gap: 5px; }
             .goto-menu {
                 position: static; min-width: 0; margin-top: 6px; padding: 5px;
                 border-radius: 12px;
                 box-shadow: none; opacity: 1; visibility: visible; transform: none;
                 display: none; transition: none;
             }
-            .goto-menu a { text-align: center; }
-            .navbar .nav-goto:hover .goto-menu,
+            .goto-menu a { text-align: left; }
             .navbar .nav-goto.open .goto-menu { display: block; transform: none; }
             .card { padding: 20px 22px; }
             .card .arrow-hint { display: none; }
