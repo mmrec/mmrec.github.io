@@ -83,11 +83,64 @@
         .navbar .nav-links { display: flex; gap: 2px; }
         .navbar .nav-links a {
             position: relative;
-            font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none;
+            font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none;
             padding: 7px 14px; border-radius: 9px; transition: color 0.15s, background 0.15s;
         }
         .navbar .nav-links a:hover { color: var(--blue); background: var(--blue-50); }
         .navbar .nav-links a.active { color: var(--blue); background: var(--blue-50); }
+
+        /* Portfolio dropdown: trigger styled exactly like nav links */
+        .navbar .nav-goto { position: relative; display: flex; align-items: stretch; align-self: stretch; }
+        .navbar .goto-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            height: 100%; min-width: 85px; padding: 7px 14px;
+            border: none; background: none;
+            font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.6;
+            color: var(--muted); border-radius: 9px; cursor: pointer;
+            transition: color 0.15s, background 0.15s;
+        }
+        .navbar .goto-btn .chev {
+            width: 11px; height: 11px; flex: none; opacity: 0.75;
+            transition: transform 0.2s var(--ease), opacity 0.15s;
+        }
+        .navbar .goto-btn:hover,
+        .navbar .nav-goto:hover .goto-btn,
+        .navbar .nav-goto.open .goto-btn { color: var(--blue); background: var(--blue-50); }
+        .navbar .nav-goto:hover .goto-btn .chev,
+        .navbar .nav-goto.open .goto-btn .chev { transform: rotate(180deg); opacity: 1; }
+        .navbar .goto-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        .goto-menu {
+            position: absolute; top: calc(100% + 6px); left: 50%; z-index: 130;
+            min-width: 112px; padding: 5px;
+            background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            box-shadow: 0 16px 36px -14px rgba(15,23,42,0.32), 0 3px 10px -4px rgba(15,23,42,0.08);
+            opacity: 0; visibility: hidden;
+            transform: translateX(-50%) translateY(-8px) scale(0.96);
+            transform-origin: top center;
+            transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
+        }
+        .navbar .nav-goto:hover .goto-menu,
+        .navbar .nav-goto.open .goto-menu { opacity: 1; visibility: visible; transform: translateX(-50%); }
+        /* Invisible bridge so hovering across the gap doesn't close the menu */
+        .goto-menu::before {
+            content: ""; position: absolute; top: -7px; left: 0; right: 0; height: 7px;
+        }
+        .goto-menu a {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 10px; border-radius: 8px; text-decoration: none;
+            font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--ink);
+            text-align: left; white-space: nowrap;
+            transition: background 0.14s var(--ease), color 0.14s var(--ease);
+        }
+        .goto-menu .gdot {
+            width: 6px; height: 6px; border-radius: 50%; flex: none;
+            box-shadow: 0 0 0 3px rgba(15,23,42,0.05);
+        }
+        .goto-menu a:hover, .goto-menu a:focus-visible {
+            background: var(--blue-50); color: var(--blue); outline: none;
+        }
+        .goto-menu a[aria-current="true"] { background: var(--blue-50); color: var(--blue); }
 
         /* Hamburger toggle (mobile only) */
         .nav-toggle {
@@ -310,6 +363,17 @@
             }
             .navbar.open .nav-links { display: flex; }
             .navbar .nav-links a { padding: 11px 14px; }
+            .navbar .nav-goto { margin: 8px 0 2px; width: 100%; }
+            .navbar .goto-btn { width: 100%; justify-content: center; padding: 10px 14px; }
+            .goto-menu {
+                position: static; min-width: 0; margin-top: 6px; padding: 5px;
+                border-radius: 12px;
+                box-shadow: none; opacity: 1; visibility: visible; transform: none;
+                display: none; transition: none;
+            }
+            .goto-menu a { text-align: center; }
+            .navbar .nav-goto:hover .goto-menu,
+            .navbar .nav-goto.open .goto-menu { display: block; transform: none; }
             .card { padding: 20px 22px; }
             .card .arrow-hint { display: none; }
         }
@@ -368,6 +432,12 @@
             .navbar .brand .n, .navbar .brand .sep { color: var(--muted); }
             .navbar .nav-links a:hover, .navbar .nav-links a.active { background: var(--blue-50); }
             .navbar .nav-links { background: var(--card); border-bottom-color: var(--line); box-shadow: 0 16px 32px rgba(0,0,0,0.5); }
+            .navbar .goto-btn { color: var(--muted); }
+            .goto-menu { background: var(--card); border-color: var(--line); }
+            .goto-menu a { color: var(--ink); }
+            .goto-menu a:hover, .goto-menu a:focus-visible, .goto-menu a[aria-current="true"] {
+                background: var(--blue-50); color: var(--blue);
+            }
             .sec-head h2 { color: var(--ink); }
             .sec-head .sec-count { background: var(--card); border-color: var(--line); color: var(--muted); }
             .card:hover, .paper:hover { border-color: #2c3a5e; }
@@ -394,7 +464,19 @@
             <a href="#tutorials">Tutorials</a>
             <a href="#challenge">Challenge</a>
             <a href="#papers">Papers</a>
-            <a href="https://github.com/reczoo" target="_blank" rel="noopener">GitHub</a>
+            <div class="nav-goto" id="navGoto">
+                <button class="goto-btn" id="gotoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Portfolio">
+                    <span>Portfolio</span>
+                    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="goto-menu" role="menu" aria-labelledby="gotoBtn">
+                    <a role="menuitem" href="https://recsearch.github.io" target="_blank" rel="noopener"><span class="gdot" style="background:#8b5cf6"></span>RecSearch</a>
+                    <a role="menuitem" href="https://fuxictr.github.io" target="_blank" rel="noopener"><span class="gdot" style="background:#2563eb"></span>FuxiCTR</a>
+                    <a role="menuitem" href="https://glrms.github.io" target="_blank" rel="noopener"><span class="gdot" style="background:#4f46e5"></span>GLRMs</a>
+                    <a role="menuitem" href="https://mmrec.github.io" aria-current="true"><span class="gdot" style="background:#ea580c"></span>MMRec</a>
+                    <a role="menuitem" href="https://recbench.github.io" target="_blank" rel="noopener"><span class="gdot" style="background:#0d9488"></span>RecBench</a>
+                </div>
+            </div>
         </div>
         <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
             <span></span><span></span><span></span>
@@ -578,6 +660,29 @@
         }
 
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Portfolio dropdown: pick another site in the family
+        var navGoto = document.getElementById('navGoto');
+        var gotoBtn = document.getElementById('gotoBtn');
+        if (navGoto && gotoBtn) {
+            var setGoto = function (open) {
+                navGoto.classList.toggle('open', open);
+                gotoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
+            gotoBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setGoto(!navGoto.classList.contains('open'));
+            });
+            document.addEventListener('click', function (e) {
+                if (!navGoto.contains(e.target)) setGoto(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setGoto(false);
+            });
+            navGoto.querySelectorAll('.goto-menu a').forEach(function (a) {
+                a.addEventListener('click', function () { setGoto(false); });
+            });
+        }
 
         // Soft reveal for cards
         if (!reduceMotion && 'IntersectionObserver' in window) {
